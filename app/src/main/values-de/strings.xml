@@ -1,0 +1,230 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IHI Arbeitskarten</string>
+    <string name="main_subtitle">Öffnet Dokumente, Tabellen, Bilder, Videos und vieles mehr. Alles wird direkt auf deinem Gerät angezeigt.</string>
+    <string name="welcome_headline">Willkommen bei IHI Arbeitskarten</string>
+    <string name="welcome_promise">Keine Dateien werden hochgeladen.</string>
+    <string name="what_it_opens">Öffnet PDF-, Word- und OpenDocument-Dateien, Tabellen, Präsentationen, Bilder, Videos, Audiodateien, Textdateien und mehr.</string>
+    <string name="open_a_file">Datei öffnen</string>
+    <string name="recent_files">Zuletzt geöffnet</string>
+    <string name="folders">Ordner</string>
+    <string name="add_folder">Ordner hinzufügen</string>
+    <string name="no_recents_hint">Hier erscheinen deine zuletzt geöffneten Dateien.</string>
+    <string name="no_folders_hint">Füge einen Ordner hinzu, um seine Dateien hier anzuzeigen.</string>
+    <string name="empty_folder">Dieser Ordner ist leer.</string>
+
+    <string name="archive_unreadable">Diese ZIP-Datei kann nicht gelesen werden.</string>
+    <string name="archive_not_seekable">Diese ZIP-Datei kann hier nicht geöffnet werden. Speichere zuerst eine Kopie.</string>
+    <string name="archive_too_large">Diese ZIP-Datei enthält zu viele Dateien.</string>
+    <string name="entry_locked">Passwortgeschützt</string>
+    <string name="entry_locked_unsupported">Diese Datei kann nicht entsperrt werden.</string>
+    <string name="entry_unsupported">Dieses Dateiformat wird nicht unterstützt.</string>
+    <string name="entry_unsupported_open">Diese Datei kann nicht geöffnet werden.</string>
+
+    <string name="password_title">Datei ist passwortgeschützt</string>
+    <string name="password_message">Gib das Passwort ein, um die Datei zu öffnen.</string>
+    <string name="password">Passwort</string>
+    <string name="password_open">Öffnen</string>
+    <string name="password_wrong">Das Passwort ist falsch.</string>
+
+    <string name="name_encoding">Dateinamencodierung</string>
+    <string name="name_encoding_automatic">Automatisch</string>
+    <string name="name_encoding_automatic_as">Automatisch: %1$s</string>
+    <string name="encoding_utf8">Unicode (UTF-8)</string>
+    <string name="encoding_gbk">Chinesisch, vereinfacht (GBK)</string>
+    <string name="encoding_big5">Chinesisch, traditionell (Big5)</string>
+    <string name="encoding_sjis">Japanisch (Shift_JIS)</string>
+    <string name="encoding_korean">Koreanisch (EUC-KR)</string>
+    <string name="encoding_cp866">Kyrillisch (DOS 866)</string>
+    <string name="encoding_cp1251">Kyrillisch (Windows 1251)</string>
+    <string name="encoding_cp850">Westeuropäisch (DOS 850)</string>
+    <string name="encoding_cp437">Englisch (DOS 437)</string>
+    <string name="encoding_cp852">Mitteleuropäisch (DOS 852)</string>
+    <string name="encoding_cp737">Griechisch (DOS 737)</string>
+    <string name="encoding_cp857">Türkisch (DOS 857)</string>
+    <string name="encoding_cp862">Hebräisch (DOS 862)</string>
+    <string name="encoding_cp720">Arabisch (DOS 720)</string>
+    <string name="encoding_cp874">Thailändisch (874)</string>
+    <string name="encoding_cp775">Baltisch (DOS 775)</string>
+    <string name="encoding_cp1258">Vietnamesisch (1258)</string>
+
+    <string name="removed">Entfernt</string>
+    <string name="undo">Rückgängig</string>
+    <string name="remove_recent_title">Aus zuletzt geöffneten Dateien entfernen?</string>
+    <string name="remove_recent_message">%1$s bleibt erhalten, aber die App verliert den Zugriff darauf. Du musst die Datei anschließend erneut auswählen.</string>
+    <string name="remove_recent_in_folder_message">%1$s bleibt erhalten und kann weiterhin über seinen Ordner geöffnet werden.</string>
+    <string name="remove_folder_title">Ordner entfernen?</string>
+    <string name="remove_folder_message">Die Dateien in %1$s werden nicht gelöscht. Die App verliert lediglich den Zugriff auf den Ordner.</string>
+    <string name="remove">Entfernen</string>
+    <string name="search_in_document">Im Dokument suchen</string>
+    <string name="share_file">Teilen</string>
+    <string name="show_in_file_manager">Im Dateimanager anzeigen</string>
+    <string name="no_file_manager">Keine App kann diesen Ordner öffnen.</string>
+    <string name="folder_spoken">Ordner</string>
+    <string name="share_failed">Diese Datei kann nicht geteilt werden.</string>
+    <string name="next_file">Nächste Datei</string>
+    <string name="previous_file">Vorherige Datei</string>
+    <string name="open_elsewhere">In anderer App öffnen</string>
+    <string name="open_elsewhere_failed">Diese Datei kann nicht an eine andere App übergeben werden.</string>
+
+    <string name="previous_match">Vorheriger Treffer</string>
+    <string name="next_match">Nächster Treffer</string>
+    <string name="close_search">Suche schließen</string>
+    <string name="match_count">%1$d/%2$d</string>
+    <string name="match_count_spoken">Treffer %1$d von %2$d</string>
+    <string name="no_matches">Keine Treffer</string>
+    <string name="page_indicator">%1$d/%2$d</string>
+    <string name="page_indicator_spoken">Seite %1$d von %2$d</string>
+    <string name="photo_indicator_spoken">Foto %1$d von %2$d</string>
+    <string name="go_to_page">Zu Seite springen</string>
+    <string name="night_mode">Nachtmodus</string>
+    <string name="unknown_shown_as_text">Unbekanntes Format – als Text angezeigt</string>
+    <string name="show_as_text">Als Text anzeigen</string>
+    <string name="shown_as_text">Als Text angezeigt</string>
+    <string name="simple_view_line">Einfache Ansicht: keine Suche, Notizen oder Formulareinträge</string>
+    <string name="simple_view_line_notes">Einfache Ansicht: keine Suche oder Formulareinträge</string>
+    <string name="page_number">Seitennummer</string>
+    <string name="page_range">1 bis %1$d</string>
+    <string name="page_out_of_range">Gib eine Seite zwischen 1 und %1$d ein.</string>
+    <string name="go">Los</string>
+    <string name="scroll_position">%1$d%%</string>
+    <string name="scroll_position_spoken">%1$d Prozent des Dokuments</string>
+    <string name="book_position_spoken">%1$d%% des Buches</string>
+    <string name="contents">Inhaltsverzeichnis</string>
+    <string name="contents_page">%1$d</string>
+    <string name="contents_page_spoken">Seite %1$d</string>
+    <string name="contents_here">Aktuelle Position</string>
+    <string name="text_size">Textgröße</string>
+    <string name="text_smaller">Kleinerer Text</string>
+    <string name="text_larger">Größerer Text</string>
+    <string name="text_size_spoken">Textgröße %1$d%%</string>
+    <string name="done">Fertig</string>
+    <string name="audio_controls_channel">Audiosteuerung</string>
+    <string name="open_with_hint">Tipp: Wähle im Dateimanager eine Datei und dann „Öffnen mit“.</string>
+    <string name="back">Zurück</string>
+    <string name="about_gander">Über IHI Arbeitskarten</string>
+    <string name="rate_app">Bewerten</string>
+    <string name="switch_to_play">Zu Google Play wechseln</string>
+    <string name="share_app">Teilen</string>
+    <string name="share_app_text">IHI Arbeitskarten – Offline-Dateibetrachter für Android: %1$s</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_permissions_label">Von der App angeforderte Berechtigungen</string>
+    <string name="about_permissions_none">Keine</string>
+    <string name="about_permissions_detail">Die Berechtigungen werden direkt bei Android abgefragt. Die App benötigt keine Internetberechtigung.</string>
+    <string name="about_file_types">Dateiformate</string>
+    <string name="about_file_types_detail">Alle unterstützten Dateiformate</string>
+    <string name="about_made_by">Entwickelt von Arjun Maniyani</string>
+    <string name="about_source">Quellcode</string>
+    <string name="about_licences">Open-Source-Lizenzen</string>
+    <string name="about_licences_detail">Vollständige Lizenztexte aller enthaltenen Bibliotheken</string>
+    <string name="about_close">Schließen</string>
+    <string name="no_browser">Keine App kann Links öffnen.</string>
+
+    <string name="open_link_title">Diesen Link öffnen?</string>
+    <string name="open_link">Öffnen</string>
+    <string name="copy_address">Adresse kopieren</string>
+    <string name="address_copied">Adresse kopiert</string>
+    <string name="link_address">Linkadresse</string>
+    <string name="licences_file_name" translatable="false">Open source licences.md</string>
+    <string name="file_types_file_name" translatable="false">File types.md</string>
+    <string name="licences_failed">Die Lizenzdatei kann nicht geöffnet werden.</string>
+    <string name="file_types_failed">Die Seite mit den Dateiformaten kann nicht geöffnet werden.</string>
+
+    <string name="render_gone_reclaimed">Android hat das Dokument geschlossen, um Speicher freizugeben.</string>
+    <string name="render_gone_crashed">Der Dokumentenbetrachter wurde unerwartet beendet.</string>
+    <string name="render_gone_detail">Die Datei selbst ist unverändert. Ein erneutes Laden hilft meistens.</string>
+    <string name="render_gone_reload">Neu laden</string>
+    <string name="no_webview">Diese Datei benötigt Android System WebView.</string>
+    <string name="no_webview_detail">WebView ist deaktiviert oder wird aktualisiert. Danach kannst du die Datei erneut laden.</string>
+    <string name="save_copy">Kopie speichern</string>
+    <string name="save_copy_done">Kopie gespeichert</string>
+    <string name="save_copy_done_in">Kopie gespeichert in %1$s</string>
+    <string name="save_copy_downloads">Downloads</string>
+    <string name="save_copy_failed">Die Kopie konnte nicht gespeichert werden.</string>
+    <string name="save_copy_taken">Eine Datei mit diesem Namen existiert bereits. Bitte wähle einen anderen Namen.</string>
+
+    <string name="delete_photo">Löschen</string>
+    <string name="photo_trashed">In den Papierkorb verschoben</string>
+    <string name="photo_not_trashed">Das Foto konnte nicht in den Papierkorb verschoben werden.</string>
+    <string name="select_photos">Fotos auswählen</string>
+    <string name="select_files">Dateien auswählen</string>
+    <plurals name="photos_selected">
+        <item quantity="one">%d ausgewählt</item>
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
+    <string name="select_photo">Dieses Foto auswählen</string>
+    <string name="unselect_photo">Fotoauswahl aufheben</string>
+    <string name="stop_selecting">Auswahl beenden</string>
+    <string name="selected">Ausgewählt</string>
+    <string name="not_selected">Nicht ausgewählt</string>
+    <plurals name="photos_trashed">
+        <item quantity="one">%d Foto in den Papierkorb verschoben</item>
+        <item quantity="other">%d Fotos in den Papierkorb verschoben</item>
+    </plurals>
+    <plurals name="photos_not_trashed">
+        <item quantity="one">%d Foto konnte nicht verschoben werden</item>
+        <item quantity="other">%d Fotos konnten nicht verschoben werden</item>
+    </plurals>
+    <string name="file_not_trashed">Die Datei konnte nicht in den Papierkorb verschoben werden.</string>
+    <plurals name="files_trashed">
+        <item quantity="one">%d Datei in den Papierkorb verschoben</item>
+        <item quantity="other">%d Dateien in den Papierkorb verschoben</item>
+    </plurals>
+    <plurals name="files_not_trashed">
+        <item quantity="one">%d Datei konnte nicht verschoben werden</item>
+        <item quantity="other">%d Dateien konnten nicht verschoben werden</item>
+    </plurals>
+    <string name="delete_for_good">Endgültig löschen</string>
+    <string name="photo_deleted">Gelöscht</string>
+    <string name="photo_not_deleted">Das Foto konnte nicht gelöscht werden.</string>
+    <string name="file_not_deleted">Die Datei konnte nicht gelöscht werden.</string>
+    <plurals name="photos_deleted">
+        <item quantity="one">%d Foto gelöscht</item>
+        <item quantity="other">%d Fotos gelöscht</item>
+    </plurals>
+    <plurals name="photos_not_deleted">
+        <item quantity="one">%d Foto konnte nicht gelöscht werden</item>
+        <item quantity="other">%d Fotos konnten nicht gelöscht werden</item>
+    </plurals>
+    <plurals name="files_deleted">
+        <item quantity="one">%d Datei gelöscht</item>
+        <item quantity="other">%d Dateien gelöscht</item>
+    </plurals>
+    <plurals name="files_not_deleted">
+        <item quantity="one">%d Datei konnte nicht gelöscht werden</item>
+        <item quantity="other">%d Dateien konnten nicht gelöscht werden</item>
+    </plurals>
+    <string name="photos_trashed_some">%1$s. %2$s</string>
+    <string name="rotate_photo">Drehen</string>
+    <string name="print">Drucken</string>
+    <string name="print_locked">Dieses PDF ist passwortgeschützt und kann nicht gedruckt werden.</string>
+    <string name="print_failed">Diese Datei kann nicht gedruckt werden.</string>
+
+    <string name="sort_by">Sortieren nach</string>
+    <string name="filter">Filtern</string>
+    <string name="sort_name_az">Name (A bis Z)</string>
+    <string name="sort_name_za">Name (Z bis A)</string>
+    <string name="sort_type">Dateityp</string>
+    <string name="sort_newest">Neueste zuerst</string>
+    <string name="sort_oldest">Älteste zuerst</string>
+    <string name="sort_largest">Größte zuerst</string>
+    <string name="sort_smallest">Kleinste zuerst</string>
+    <string name="reset_filter">Filter zurücksetzen</string>
+    <string name="filter_subtitle">Gefiltert: %1$s</string>
+    <string name="filter_empty">Keine Dateien entsprechen dem Filter.</string>
+    <string name="filter_pdf">PDF-Dateien</string>
+    <string name="filter_doc">Word-Dokumente</string>
+    <string name="filter_xls">Excel-Tabellen</string>
+    <string name="filter_ppt">PowerPoint-Präsentationen</string>
+    <string name="filter_img">Bilder</string>
+    <string name="filter_vid">Videos</string>
+    <string name="filter_aud">Audiodateien</string>
+    <string name="filter_md">Markdown</string>
+    <string name="filter_txt">Text und Code</string>
+    <string name="filter_model">3D-Modelle</string>
+    <string name="filter_drawing">CAD-Zeichnungen</string>
+    <string name="filter_archive">Archive</string>
+    <string name="search_folder">Diesen Ordner durchsuchen</string>
+    <string name="search_empty">Der Name enthält nicht „%1$s“.</string>
+</resources>

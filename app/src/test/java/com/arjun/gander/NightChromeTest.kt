@@ -63,7 +63,6 @@ class NightChromeTest {
     }
 
     private fun open(fixture: String): ViewerActivity {
-        private fun open(fixture: String): ViewerActivity {
         val uri = FixtureProvider.uriFor(fixture)
         val intent = Intent(context, ViewerActivity::class.java)
             .setAction(Intent.ACTION_VIEW)

@@ -1,4 +1,4 @@
-Jimpackage com.arjun.gander
+package com.arjun.gander
 
 import android.content.Context
 import android.content.Intent

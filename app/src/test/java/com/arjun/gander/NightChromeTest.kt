@@ -63,12 +63,20 @@ class NightChromeTest {
     }
 
     private fun open(fixture: String): ViewerActivity {
-        val uri = FixtureProvider.uriFor(fixture)
-        val intent = Intent(context, ViewerActivity::class.java)
-            .setAction(Intent.ACTION_VIEW)
-            .setDataAndType(uri, context.contentResolver.getType(uri))
-        return closing.build(ViewerActivity::class.java, intent).setup().get()
+    val uri = FixtureProvider.uriFor(fixture)
+    val intent = Intent(context, ViewerActivity::class.java)
+        .setAction(Intent.ACTION_VIEW)
+        .setDataAndType(uri, context.contentResolver.getType(uri))
+
+    val controller = closing.build(ViewerActivity::class.java, intent)
+    controller.get().documentLoader = java.util.concurrent.Executor { command ->
+        command.run()
     }
+
+    val activity = controller.setup().get()
+    shadowOf(Looper.getMainLooper()).idle()
+    return activity
+}
 
     /** The app's colours as a phone set to dark has them. */
     private val night: Context by lazy {

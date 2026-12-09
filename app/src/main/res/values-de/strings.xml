@@ -92,12 +92,10 @@
     <string name="text_size">Textgröße</string>
     <string name="text_smaller">Text verkleinern</string>
     <string name="text_larger">Text vergrößern</string>
-    <string name="text_smaller_label" translatable="false">A\u2212</string>
-    <string name="text_larger_label" translatable="false">A+</string>
     <string name="text_size_spoken">Textgröße %1$d%%</string>
     <string name="done">Fertig</string>
     <string name="audio_controls_channel">Audiosteuerung</string>
-    <string name="open_with_hint">Tipp: Tippe im Dateimanager auf eine Datei und wähle Öffnen\u00A0mit\u00A0&gt;\u00A0Gander.</string>
+    <string name="open_with_hint">Tipp: Tippe im Dateimanager auf eine Datei und wähle Öffnen mit → Gander.</string>
     <string name="back">Zurück</string>
     <string name="about_gander">Über Gander</string>
     <string name="rate_app">Bewerten</string>
@@ -111,12 +109,9 @@
     <string name="about_file_types">Dateitypen</string>
     <string name="about_file_types_detail">Alle von Gander geöffneten Formate, nach Typ sortiert</string>
     <string name="about_made_by">Erstellt von Arjun Maniyani</string>
-    <string name="about_made_by_url" translatable="false">arjun.maniyani.com</string>
     <string name="about_source">Quellcode</string>
-    <string name="about_source_url" translatable="false">github.com/mokshablr/gander</string>
     <string name="about_licences">Open-Source-Lizenzen</string>
     <string name="about_licences_detail">Vollständige Texte aller enthaltenen Bibliotheken</string>
-    <string name="about_copyright" translatable="false">MIT licence. Copyright © 2026 Arjun Maniyani.</string>
     <string name="about_close">Schließen</string>
     <string name="no_browser">Keine App kann Links öffnen.</string>
     <string name="open_link_title">Diesen Link öffnen?</string>
@@ -124,8 +119,6 @@
     <string name="copy_address">Adresse kopieren</string>
     <string name="address_copied">Adresse kopiert</string>
     <string name="link_address">Link-Adresse</string>
-    <string name="licences_file_name" translatable="false">Open source licences.md</string>
-    <string name="file_types_file_name" translatable="false">File types.md</string>
     <string name="licences_failed">Die Lizenzdatei kann nicht geöffnet werden.</string>
     <string name="file_types_failed">Die Dateitypen-Seite kann nicht geöffnet werden.</string>
     <string name="render_gone_reclaimed">Android hat dieses Dokument geschlossen, um Speicher freizugeben.</string>
@@ -196,10 +189,6 @@
     <string name="print">Drucken</string>
     <string name="print_locked">Dieses PDF ist passwortgeschützt und kann deshalb nicht von Android gedruckt werden.</string>
     <string name="print_failed">Diese Datei kann nicht gedruckt werden.</string>
-    <string name="url_author" translatable="false">https://arjun.maniyani.com/</string>
-    <string name="url_source" translatable="false">https://github.com/mokshablr/gander</string>
-    <string name="url_site" translatable="false">https://arjun.maniyani.com/gander/</string>
-    <string name="url_play_listing" translatable="false">https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="sort_by">Sortieren nach</string>
     <string name="filter">Filter</string>
     <string name="sort_name_az">Name (A bis Z)</string>
@@ -227,4 +216,3 @@
     <string name="search_folder">Diesen Ordner durchsuchen</string>
     <string name="search_empty">Der Name keiner Datei enthält „%1$s“.</string>
 </resources>
-

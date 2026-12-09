@@ -6,7 +6,6 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Aktenordner -->
     <path
         android:fillColor="#FF000000"
         android:pathData="M19,34 L42,34 L49,42 L89,42
@@ -15,7 +14,6 @@
             Q15,81 15,76 L15,39
             Q15,34 19,34 Z" />
 
-    <!-- Lupengriff -->
     <path
         android:fillColor="#FF000000"
         android:pathData="M74,69 L80,75 L91,86
@@ -23,7 +21,6 @@
             Q88,95 85,92
             L74,81 L68,75 Z" />
 
-    <!-- Lupenring -->
     <path
         android:fillColor="#FF000000"
         android:fillType="evenOdd"
@@ -35,4 +32,5 @@
             A9,9 0 1,0 74,59 Z" />
 
 </vector>
+
  

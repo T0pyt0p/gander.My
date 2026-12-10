@@ -563,7 +563,7 @@ private var homePage = HomePage.HOME
      */
     private fun render(reread: Boolean = true, fromTop: Boolean = false) {
         val here = stack.lastOrNull()
-        backCallback.isEnabled = here != null
+        backCallback.isEnabled = here != null || homePage != HomePage.HOME
         drawBar()
 
         val token = ++renderToken

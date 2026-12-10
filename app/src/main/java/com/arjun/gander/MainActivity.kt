@@ -647,6 +647,7 @@ private var homePage = HomePage.HOME
             getString(if (picking != null) R.string.stop_selecting else R.string.back)
 
         val inFolder = here != null
+val inHomeSection = here == null && homePage != HomePage.HOME
         // The search bar stays up while photos are picked, so the reader can see what narrowed
         // the rows, but it cannot be changed then: a picked photo the new name hid would either
         // be deleted unseen or quietly unpicked. Its close button keeps its room, so the box

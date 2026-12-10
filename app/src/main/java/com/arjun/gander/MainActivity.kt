@@ -813,7 +813,9 @@ private var homePage = HomePage.HOME
         // paragraphs about what this is. Once either has happened the reader knows, and
         // the ordinary list comes back for good. A row waiting on its Undo bar still
         // counts, so undoing the last one never has to bring the list back.
-        if (recents.isEmpty() && roots.isEmpty()) return Screen(emptyList(), welcome = true)
+        if (homePage == HomePage.HOME) {
+    return Screen(emptyList(), welcome = true)
+}
         // A folder waiting on its Undo bar takes its files' rows out with it. Its URI is the
         // tree's alone, where a file's goes on to name the file.
         val hiddenFolder = hidden?.toUri()?.takeIf { it.pathSegments.size == 2 }?.let(Recents::folderOf)

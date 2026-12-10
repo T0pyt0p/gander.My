@@ -57,7 +57,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private data class Crumb(val treeUri: Uri, val docId: String, val label: String)
+private enum class HomePage {
+    HOME, FOLDERS, RECENTS
+}
 
+private var homePage = HomePage.HOME
     private val stack = ArrayDeque<Crumb>()
     private val activeFilters = mutableSetOf<String>()
 

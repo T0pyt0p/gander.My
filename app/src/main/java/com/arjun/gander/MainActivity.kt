@@ -673,9 +673,9 @@ val inHomeSection = here == null && homePage != HomePage.HOME
             isEnabled = !picking.isNullOrEmpty()
             icon?.alpha = if (picking.isNullOrEmpty()) DISABLED_ALPHA else 255
         }
-        toolbar.menu.findItem(R.id.action_play)?.isVisible = !inFolder
-        toolbar.menu.findItem(R.id.action_share_app)?.isVisible = !inFolder
-        toolbar.menu.findItem(R.id.action_about)?.isVisible = !inFolder
+        toolbar.menu.findItem(R.id.action_play)?.isVisible = !inFolder && !inHomeSection
+toolbar.menu.findItem(R.id.action_share_app)?.isVisible = !inFolder && !inHomeSection
+toolbar.menu.findItem(R.id.action_about)?.isVisible = !inFolder && !inHomeSection
 
         val filterSummary = if (inFolder && activeFilters.isNotEmpty()) {
             SUPPORTED_FILTER_TYPES

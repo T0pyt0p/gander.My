@@ -278,19 +278,29 @@ private var homePage = HomePage.HOME
         }
         ItemTouchHelper(SwipeToRemove(this, adapter)).attachToRecyclerView(list)
 
-        // Built once here rather than on every render: the nine kinds Gander opens do not
-        // change while it is running, and the block itself is shown or hidden, not rebuilt.
+        
+        // Home screen and its navigation destinations.
         welcome = findViewById(R.id.welcome)
         fillFormatGrid(findViewById(R.id.formatGrid))
 
-        // Three controls, two destinations. The FAB and the welcome block's filled button
-        // are the same action seen in two states of the screen, and the outlined button is
-        // what the "+ Add a folder" row does once there is a list to put it in.
+        findViewById<View>(R.id.homeFoldersCard).setOnClickListener {
+            homePage = HomePage.FOLDERS
+            render()
+        }
+
+        findViewById<View>(R.id.homeRecentCard).setOnClickListener {
+            homePage = HomePage.RECENTS
+            render()
+        }
+
         fab = findViewById(R.id.openFab)
         val openFile = View.OnClickListener { openDocument.launch(arrayOf("*/*")) }
         fab.setOnClickListener(openFile)
         findViewById<View>(R.id.openFileButton).setOnClickListener(openFile)
-        findViewById<View>(R.id.addFolderButton).setOnClickListener { openTree.launch(null) }
+        findViewById<View>(R.id.addFolderButton).setOnClickListener {
+            openTree.launch(null)
+        }
+
 
         setUpSearch()
         restoreStack(savedInstanceState)

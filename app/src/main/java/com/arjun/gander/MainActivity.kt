@@ -806,7 +806,126 @@ toolbar.menu.findItem(R.id.action_about)?.isVisible = !inFolder && !inHomeSectio
     }
 
     /** The home screen, without the row for [hidden], whose removal waits on its Undo bar. */
-    .string.remove_recent_title,
+private fun homeRows(hidden: String?): Screen {
+    if (homePage == HomePage.HOME) {
+        return Screen(emptyList(), welcome = true)
+    }
+
+    val recents = Recents.all(this)
+    val roots = contentResolver.persistedUriPermissions
+        .filter { it.isReadPermission && isTreeUri(it.uri) }
+        .map { it to treeLabel(it.uri) }
+        .sortedBy { (_, label) -> label.lowercase() }
+
+    val hiddenFolder = hidden?.toUri()
+        ?.takeIf { it.pathSegments.size == 2 }
+        ?.let(Recents::folderOf)
+
+    val shownRecents = recents.filter {
+        it.uri != hidden &&
+            (hiddenFolder == null ||
+                Recents.folderOf(it.uri.toUri()) != hiddenFolder)
+    }
+
+    val shownRoots = roots.filter { (perm, _) ->
+        perm.uri.toString() != hidden
+    }
+
+    val rows = mutableListOf<Row>()
+
+    if (homePage == HomePage.RECENTS) {
+        rows += Row.Header(getString(R.string.recent_files))
+
+        if (shownRecents.isEmpty()) {
+            rows += Row.Hint(getString(R.string.no_recents_hint))
+        } else {
+            shownRecents.forEach { r ->
+                val (badge, color) = badgeFor(r.name, null)
+                val ext = r.name.substringAfterLast('.', "").lowercase()
+                val uri = r.uri.toUri()
+
+                rows += Row.Item(
+                    badge, color, r.name,
+                    DateUtils.getRelativeTimeSpanString(r.time).toString(),
+                    onClick = { openInViewer(uri) },
+                    onRemove = { kept ->
+                        val inFolder = Recents.folderOf(uri) != null
+                        askToRemove(
+                            R.string.remove_recent_title,
+                            getString(
+                                if (inFolder)
+                                    R.string.remove_recent_in_folder_message
+                                else
+                                    R.string.remove_recent_message,
+                                r.name
+                            ),
+                            kept
+                        ) {
+                            removeLater(r.uri) {
+                                Recents.remove(this, r.uri)
+                                if (!inFolder) Thumbs.evict(this, uri)
+                            }
+                        }
+                    },
+                    thumbUri = uri.takeIf {
+                        Thumbs.supported(FileKind.detect(ext, null), ext)
+                    },
+                    thumbExt = ext
+                )
+            }
+        }
+
+        return Screen(rows)
+    }
+
+    rows += Row.Header(getString(R.string.folders))
+
+    if (shownRoots.isEmpty()) {
+        rows += Row.Hint(getString(R.string.no_folders_hint))
+    }
+
+    shownRoots.forEach { (perm, label) ->
+        rows += Row.Item(
+            FOLDER_BADGE, DIR_COLOR, label, null,
+            onClick = {
+                enter(
+                    Crumb(
+                        perm.uri,
+                        DocumentsContract.getTreeDocumentId(perm.uri),
+                        label
+                    )
+                )
+            },
+            onRemove = { kept ->
+                askToRemove(
+                    R.string.remove_folder_title,
+                    getString(R.string.remove_folder_message, label),
+                    kept
+                ) {
+                    removeLater(perm.uri.toString()) {
+                        runCatching {
+                            contentResolver.releasePersistableUriPermission(
+                                perm.uri,
+                                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                            )
+                        }
+                        Thumbs.forgetFolder(this, perm.uri)
+                        Recents.forgetFolder(this, perm.uri)
+                    }
+                }
+            }
+        )
+    }
+
+    rows += Row.Item(
+        ADD_BADGE, ADD_COLOR,
+        getString(R.string.add_folder), null,
+        onClick = { openTree.launch(null) }
+    )
+
+    return Screen(rows)
+}
                             getString(
                                 if (inFolder) R.string.remove_recent_in_folder_message else R.string.remove_recent_message,
                                 r.name
@@ -891,47 +1010,7 @@ private fun homeRows(hidden: String?): Screen {
 
     val rows = mutableListOf<Row>()
 
-    if (homePage == HomePage.RECENTS) {
-        rows += Row.Header(getString(R.string.recent_files))
 
-        if (shownRecents.isEmpty()) {
-            rows += Row.Hint(getString(R.string.no_recents_hint))
-        } else {
-            shownRecents.forEach { r ->
-                val (badge, color) = badgeFor(r.name, null)
-                val ext = r.name.substringAfterLast('.', "").lowercase()
-                val uri = r.uri.toUri()
-
-                rows += Row.Item(
-                    badge, color, r.name,
-                    DateUtils.getRelativeTimeSpanString(r.time).toString(),
-                    onClick = { openInViewer(uri) },
-                    onRemove = { kept ->
-                        val inFolder = Recents.folderOf(uri) != null
-                        askToRemove(
-                            R.string.remove_recent_title,
-                            getString(
-                                if (inFolder)
-                                    R.string.remove_recent_in_folder_message
-                                else
-                                    R.string.remove_recent_message,
-                                r.name
-                            ),
-                            kept
-                        ) {
-                            removeLater(r.uri) {
-                                Recents.remove(this, r.uri)
-                                if (!inFolder) Thumbs.evict(this, r.uri)
-                            }
-                        }
-                    },
-                    thumbUri = uri.takeIf {
-                        Thumbs.supported(FileKind.detect(ext, null), ext)
-                    },
-                    thumbExt = ext
-                )
-            }
-        }
 
         return Screen(rows)
     }

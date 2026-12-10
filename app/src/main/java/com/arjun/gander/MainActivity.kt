@@ -625,14 +625,21 @@ private var homePage = HomePage.HOME
         // folder's name, where Android puts it, beside the back arrow. A mark is an identity
         // and a folder name is a location, so these are two kinds of content sharing a slot
         // rather than one element that moves.
+        
+        val atHome = here == null && homePage == HomePage.HOME
+
         toolbar.title = when {
-            picking == null -> here?.label.orEmpty()
+            picking == null && here != null -> here.label
+            picking == null && homePage == HomePage.FOLDERS -> getString(R.string.folders)
+            picking == null && homePage == HomePage.RECENTS -> getString(R.string.recent_files)
+            picking == null -> ""
             picking.isEmpty() -> getString(selectWord())
             else -> resources.getQuantityString(R.plurals.photos_selected, picking.size, picking.size)
         }
-        lockup.visibility = if (here == null) View.VISIBLE else View.GONE
+        lockup.visibility = if (atHome) View.VISIBLE else View.GONE
         toolbar.navigationIcon =
-            if (here == null) null
+            if (atHome) null
+
             else androidx.appcompat.content.res.AppCompatResources.getDrawable(
                 this, if (picking != null) R.drawable.ic_close else R.drawable.ic_back
             )

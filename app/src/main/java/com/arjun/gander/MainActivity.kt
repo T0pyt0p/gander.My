@@ -168,21 +168,24 @@ private var homePage = HomePage.HOME
     private var listed: Pair<Crumb, List<ChildDoc>>? = null
 
     private val backCallback = object : OnBackPressedCallback(false) {
-        override fun handleOnBackPressed() {
-            // Out of picking photos first, which leaves the reader in the folder, then out of
-            // a search, which leaves the whole folder
-            if (picked != null) return stopPicking()
-            if (query != null) {
-                closeSearch()
-                return render(reread = false)
-            }
-            stack.removeLast()
-            if (stack.isEmpty()) {
-                activeFilters.clear()
-            }
-            render()
+    override fun handleOnBackPressed() {
+        if (picked != null) return stopPicking()
+
+        if (query != null) {
+            closeSearch()
+            return render(reread = false)
         }
+
+        if (stack.isNotEmpty()) {
+            stack.removeLast()
+            if (stack.isEmpty()) activeFilters.clear()
+        } else {
+            homePage = HomePage.HOME
+        }
+
+        render()
     }
+}
 
     private val openDocument =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->

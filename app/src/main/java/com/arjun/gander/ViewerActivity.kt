@@ -84,7 +84,7 @@ open class ViewerActivity : AppCompatActivity() {
         )
 
         const val EXTRA_PATH = "path"
-
+        const val EXTRA_FOLDER = "folder"
         /**
          * The one part of the cache Gander's FileProvider covers: the files of its own the viewer
          * can share, which are text another app shared and About's pages.

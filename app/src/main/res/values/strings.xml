@@ -317,4 +317,5 @@
     <!-- Searching a folder's names, issue #80 -->
     <string name="search_folder">Search this folder</string>
     <string name="search_empty">Nothing here has “%1$s” in its name.</string>
+    <string name="folder_unreadable">Dieser Ordner kann nicht gelesen werden.</string>
 </resources>

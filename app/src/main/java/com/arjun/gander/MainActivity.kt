@@ -864,7 +864,7 @@ private fun homeRows(hidden: String?): Screen {
                             kept
                         ) {
                             removeLater(r.uri) {
-                                Recents.remove(this, r.uri)
+                                Recents.remove(this, uri)
                                 if (!inFolder) Thumbs.evict(this, uri)
                             }
                         }

@@ -866,74 +866,241 @@ class MainActivity : AppCompatActivity() {
                                     perm.uri,
                                     Intent.FLAG_GRANT_READ_URI_PERMISSION or
                                         Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                                )
+/** Builds the folders or recent-files screen. */
+private fun homeRows(hidden: String?): Screen {
+    if (homePage == HomePage.HOME) {
+        return Screen(emptyList(), welcome = true)
+    }
+
+    val recents = Recents.all(this)
+
+    val roots = contentResolver.persistedUriPermissions
+        .filter { it.isReadPermission && isTreeUri(it.uri) }
+        .map { it to treeLabel(it.uri) }
+        .sortedBy { (_, label) -> label.lowercase() }
+
+    val hiddenFolder = hidden?.toUri()
+        ?.takeIf { it.pathSegments.size == 2 }
+        ?.let(Recents::folderOf)
+
+    val shownRecents = recents.filter {
+        it.uri != hidden &&
+            (hiddenFolder == null ||
+                Recents.folderOf(it.uri.toUri()) != hiddenFolder)
+    }
+
+    val shownRoots = roots.filter { (perm, _) ->
+        perm.uri.toString() != hidden
+    }
+
+    val rows = mutableListOf<Row>()
+
+    if (homePage == HomePage.RECENTS) {
+        rows += Row.Header(getString(R.string.recent_files))
+
+        if (shownRecents.isEmpty()) {
+            rows += Row.Hint(getString(R.string.no_recents_hint))
+        } else {
+            shownRecents.forEach { r ->
+                val (badge, color) = badgeFor(r.name, null)
+                val ext = r.name.substringAfterLast('.', "").lowercase()
+                val uri = r.uri.toUri()
+
+                rows += Row.Item(
+                    badge, color, r.name,
+                    DateUtils.getRelativeTimeSpanString(r.time).toString(),
+                    onClick = { openInViewer(uri) },
+                    onRemove = { kept ->
+                        val inFolder = Recents.folderOf(uri) != null
+
+                        askToRemove(
+                            R.string.remove_recent_title,
+                            getString(
+                                if (inFolder)
+                                    R.string.remove_recent_in_folder_message
+                                else
+                                    R.string.remove_recent_message,
+                                r.name
+                            ),
+                            kept
+                        ) {
+                            removeLater(r.uri) {
+                                Recents.remove(this, r.uri)
+                                if (!inFolder) Thumbs.evict(this, uri)
                             }
-                            Thumbs.forgetFolder(this, perm.uri)
-                            Recents.forgetFolder(this, perm.uri)
                         }
+                    },
+                    thumbUri = uri.takeIf {
+                        Thumbs.supported(FileKind.detect(ext, null), ext)
+                    },
+                    thumbExt = ext
+                )
+            }
+        }
+
+        return Screen(rows)
+    }
+
+    rows += Row.Header(getString(R.string.folders))
+
+    if (shownRoots.isEmpty()) {
+        rows += Row.Hint(getString(R.string.no_folders_hint))
+    }
+
+    shownRoots.forEach { (perm, label) ->
+        rows += Row.Item(
+            FOLDER_BADGE, DIR_COLOR, label, null,
+            onClick = {
+                enter(
+                    Crumb(
+                        perm.uri,
+                        DocumentsContract.getTreeDocumentId(perm.uri),
+                        label
+                    )
+                )
+            },
+            onRemove = { kept ->
+                askToRemove(
+                    R.string.remove_folder_title,
+                    getString(R.string.remove_folder_message, label),
+                    kept
+                ) {
+                    removeLater(perm.uri.toString()) {
+                        runCatching {
+                            contentResolver.releasePersistableUriPermission(
+                                perm.uri,
+                                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                            )
+                        }
+
+                        Thumbs.forgetFolder(this, perm.uri)
+                        Recents.forgetFolder(this, perm.uri)
                     }
                 }
-            )
-        }
-        rows += Row.Item(ADD_BADGE, ADD_COLOR, getString(R.string.add_folder), null,
-            onClick = { openTree.launch(null) })
-        // The first run's tip, which goes with the welcome block: neither the button nor the
-        // Add row opens a file from another app.
-        rows += Row.Hint(getString(R.string.open_with_hint))
-        return Screen(rows)
-    }
-
-    private fun folderRows(crumb: Crumb, filters: Set<String>, named: String, reread: Boolean): Screen {
-        // A folder its provider can't read says so, and isn't kept, so the next look asks again
-        val children = listed?.takeIf { !reread && it.first == crumb }?.second
-            ?: childrenOf(contentResolver, crumb.treeUri, crumb.docId)?.also { listed = crumb to it }
-            ?: return Screen(listOf(Row.Hint(getString(R.string.folder_unreadable)))).also { listed = null }
-
-        val sortOrder = Settings.sortOrder(this)
-        val (allDirs, files) = orderChildren(children, sortOrder)
-        val folded = foldForSearch(named)
-        val dirs = allDirs.filter { nameMatches(it.name, folded) }
-
-        val filteredFiles = files.filter { f ->
-            nameMatches(f.name, folded) && (filters.isEmpty() || badgeFor(f.name, f.mime).first in filters)
-        }
-
-        val rows = mutableListOf<Row>()
-        dirs.forEach { d ->
-            rows += Row.Item(FOLDER_BADGE, DIR_COLOR, d.name, null, onClick = {
-                enter(Crumb(crumb.treeUri, d.docId, d.name))
-            })
-        }
-        filteredFiles.forEach { f ->
-            val (badge, color) = badgeFor(f.name, f.mime)
-            val ext = f.name.substringAfterLast('.', "").lowercase()
-            val fileUri = DocumentsContract.buildDocumentUriUsingTree(crumb.treeUri, f.docId)
-            val subtitle = listOfNotNull(
-                Formatter.formatShortFileSize(this, f.size).takeIf { f.size > 0 },
-                DateUtils.getRelativeTimeSpanString(f.modified).toString()
-                    .takeIf { f.modified > 0 }
-            ).joinToString(" · ").ifEmpty { null }
-            rows += Row.Item(
-                badge, color, f.name, subtitle,
-                onClick = { openInViewer(fileUri, crumb.docId) },
-                thumbUri = fileUri.takeIf {
-                    Thumbs.supported(FileKind.detect(ext, f.mime), ext)
-                },
-                thumbExt = ext,
-                // A photo, video or audio file Android can move to its bin, which is what picking is for
-                pickKey = fileUri.toString().takeIf { binnedAs(f.name, f.mime) != null && mayTrash(fileUri) }
-            )
-        }
-        if (rows.isEmpty()) {
-            val emptyMsg = when {
-                named.isNotEmpty() -> getString(R.string.search_empty, named)
-                filters.isNotEmpty() -> getString(R.string.filter_empty)
-                else -> getString(R.string.empty_folder)
             }
-            rows += Row.Hint(emptyMsg)
-        }
-        return Screen(rows)
+        )
     }
+
+    rows += Row.Item(
+        ADD_BADGE,
+        ADD_COLOR,
+        getString(R.string.add_folder),
+        null,
+        onClick = { openTree.launch(null) }
+    )
+
+    return Screen(rows)
+}
+
+/** Builds the contents of the currently opened folder. */
+private fun folderRows(
+    crumb: Crumb,
+    filters: Set<String>,
+    named: String,
+    reread: Boolean
+): Screen {
+    val children = listed
+        ?.takeIf { !reread && it.first == crumb }
+        ?.second
+        ?: childrenOf(contentResolver, crumb.treeUri, crumb.docId)
+            ?.also { listed = crumb to it }
+        ?: return Screen(
+            listOf(Row.Hint(getString(R.string.folder_unreadable)))
+        ).also {
+            listed = null
+        }
+
+    val sortOrder = Settings.sortOrder(this)
+    val (allDirs, files) = orderChildren(children, sortOrder)
+    val folded = foldForSearch(named)
+
+    val dirs = allDirs.filter {
+        nameMatches(it.name, folded)
+    }
+
+    val filteredFiles = files.filter { file ->
+        nameMatches(file.name, folded) &&
+            (filters.isEmpty() ||
+                badgeFor(file.name, file.mime).first in filters)
+    }
+
+    val rows = mutableListOf<Row>()
+
+    dirs.forEach { dir ->
+        rows += Row.Item(
+            FOLDER_BADGE,
+            DIR_COLOR,
+            dir.name,
+            null,
+            onClick = {
+                enter(
+                    Crumb(
+                        crumb.treeUri,
+                        dir.docId,
+                        dir.name
+                    )
+                )
+            }
+        )
+    }
+
+    filteredFiles.forEach { file ->
+        val (badge, color) = badgeFor(file.name, file.mime)
+        val ext = file.name.substringAfterLast('.', "").lowercase()
+
+        val fileUri = DocumentsContract.buildDocumentUriUsingTree(
+            crumb.treeUri,
+            file.docId
+        )
+
+        val subtitle = listOfNotNull(
+            Formatter.formatShortFileSize(this, file.size)
+                .takeIf { file.size > 0 },
+            DateUtils.getRelativeTimeSpanString(file.modified)
+                .toString()
+                .takeIf { file.modified > 0 }
+        ).joinToString(" · ").ifEmpty { null }
+
+        rows += Row.Item(
+            badge,
+            color,
+            file.name,
+            subtitle,
+            onClick = {
+                openInViewer(fileUri, crumb.docId)
+            },
+            thumbUri = fileUri.takeIf {
+                Thumbs.supported(
+                    FileKind.detect(ext, file.mime),
+                    ext
+                )
+            },
+            thumbExt = ext,
+            pickKey = fileUri.toString().takeIf {
+                binnedAs(file.name, file.mime) != null &&
+                    mayTrash(fileUri)
+            }
+        )
+    }
+
+    if (rows.isEmpty()) {
+        val emptyMsg = when {
+            named.isNotEmpty() ->
+                getString(R.string.search_empty, named)
+
+            filters.isNotEmpty() ->
+                getString(R.string.filter_empty)
+
+            else ->
+                getString(R.string.empty_folder)
+        }
+
+        rows += Row.Hint(emptyMsg)
+    }
+
+    return Screen(rows)
+}
 
     private fun isTreeUri(uri: Uri): Boolean =
         runCatching { DocumentsContract.getTreeDocumentId(uri) }.isSuccess &&

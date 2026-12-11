@@ -346,20 +346,36 @@ class MainActivityTest {
         return tree
     }
 
-    /** Clicks the first row whose title is [title]. */
-    private fun ActivityController<MainActivity>.clickRow(title: String) {
+    
+/** Clicks the first row whose title is [title], opening the folders card when needed. */
+private fun ActivityController<MainActivity>.clickRow(title: String) {
+    fun findPosition(): Int {
         val rv = list()
         val adapter = rv.adapter!!
-        val position = (0 until adapter.itemCount).first { position ->
+        return (0 until adapter.itemCount).firstOrNull { position ->
             val holder = adapter.createViewHolder(rv, adapter.getItemViewType(position))
             adapter.bindViewHolder(holder, position)
             holder.itemView.findViewById<TextView>(R.id.title)?.text?.toString() == title
-        }
-        val holder = adapter.createViewHolder(rv, adapter.getItemViewType(position))
-        adapter.bindViewHolder(holder, position)
-        holder.itemView.performClick()
-        shadowOf(context.mainLooper).idle()
+        } ?: -1
     }
+
+    var position = findPosition()
+
+    if (position == -1) {
+        get().findViewById<View>(R.id.homeFoldersCard)?.performClick()
+        shadowOf(context.mainLooper).idle()
+        position = findPosition()
+    }
+
+    check(position >= 0) { "Row not found: $title" }
+
+    val rv = list()
+    val adapter = rv.adapter!!
+    val holder = adapter.createViewHolder(rv, adapter.getItemViewType(position))
+    adapter.bindViewHolder(holder, position)
+    holder.itemView.performClick()
+    shadowOf(context.mainLooper).idle()
+}
 
     @Test
     fun aGrantedFolderIsListedUnderItsProviderGivenName() {

@@ -112,12 +112,30 @@ class MainActivityTest {
     }
 
     private fun home(state: Bundle? = null): ActivityController<MainActivity> {
-        val controller = closing.build(MainActivity::class.java)
-        controller.get().loader = directExecutor()
-        return controller.create(state).start().resume().visible().also {
-            shadowOf(context.mainLooper).idle()
+    val controller = closing.build(MainActivity::class.java)
+    controller.get().loader = directExecutor()
+
+    return controller.create(state).start().resume().visible().also {
+        shadowOf(context.mainLooper).idle()
+
+        if (state == null) {
+            val hasFolder = context.contentResolver.persistedUriPermissions.any {
+                it.isReadPermission && DocumentsContract.isTreeUri(it.uri)
+            }
+
+            val card = when {
+                hasFolder -> R.id.homeFoldersCard
+                Recents.all(context).isNotEmpty() -> R.id.homeRecentCard
+                else -> null
+            }
+
+            card?.let { id ->
+                controller.get().findViewById<View>(id)?.performClick()
+                shadowOf(context.mainLooper).idle()
+            }
         }
     }
+}
 
     private fun ActivityController<MainActivity>.list(): RecyclerView =
         get().findViewById(R.id.list)

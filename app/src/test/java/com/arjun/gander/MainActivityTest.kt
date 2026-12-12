@@ -365,7 +365,7 @@ class MainActivityTest {
     }
 
     
-/** Clicks the first row whose title is [title], opening the folders card when needed. */
+/** Clicks a row by title, opening the appropriate home section if needed. */
 private fun ActivityController<MainActivity>.clickRow(title: String) {
     fun findPosition(): Int {
         val rv = list()
@@ -381,6 +381,14 @@ private fun ActivityController<MainActivity>.clickRow(title: String) {
 
     if (position == -1) {
         get().findViewById<View>(R.id.homeFoldersCard)?.performClick()
+        shadowOf(context.mainLooper).idle()
+        position = findPosition()
+    }
+
+    if (position == -1) {
+        get().onBackPressedDispatcher.onBackPressed()
+        shadowOf(context.mainLooper).idle()
+        get().findViewById<View>(R.id.homeRecentCard)?.performClick()
         shadowOf(context.mainLooper).idle()
         position = findPosition()
     }
